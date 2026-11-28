@@ -6,7 +6,7 @@
  */
 (function () {
   const FILTERS = window.Filters;
-  const ORDER = ['ascii', 'blob', 'depth'];
+  const ORDER = ['ascii', 'blob', 'depth', 'pixelsort', 'receipt'];
 
   const video = document.getElementById('video');
   const out = document.getElementById('out');

@@ -1,13 +1,16 @@
 # Webcam FX (MVP)
 
-Web tool dùng webcam realtime, chạy 100% trên trình duyệt (không cần server xử lý), với 3 filter:
+Web tool dùng webcam realtime, chạy 100% trên trình duyệt (không cần server xử lý), với 5 filter:
 
 1. **ASCII**: biến video thành ký tự. Chỉnh: kích thước ô, bộ ký tự, màu, tương phản, độ sáng, đảo sáng/tối.
 2. **Blob Tracking**: phát hiện vùng chuyển động (hoặc vùng sáng/tối), vẽ khung cyan kèm toạ độ `x,y` và đường nối giữa các blob kiểu HUD. Chỉnh: nguồn phát hiện, ngưỡng, số blob, kích thước tối thiểu, độ lớn khung, làm mượt, nền, bật/tắt khung vuông, đường nối, nhãn.
 3. **Depth Gradient Motion**: depth giả lập từ độ sáng, tô gradient màu, chuyển động để lại vệt. Chỉnh: bảng màu, độ dài vệt, độ nhạy, độ mềm, số lớp, màu vệt, đảo depth.
 
+4. **Pixel Sort**: sắp xếp lại các đoạn pixel có độ sáng nằm giữa ngưỡng thấp/cao, tạo vệt glitch. Chỉnh: hướng (0/90/180/270°), sắp theo (độ sáng/hue/bão hoà), ngưỡng thấp, ngưỡng cao, độ dài vệt, độ phân giải, xem mask.
+5. **Receipt Scans**: giả lập bản in nhiệt/photocopy đen trắng lấm tấm trên giấy, có vệt mực nhạt và glitch dòng quét. Chỉnh: kích thước hạt, ngưỡng mực, tương phản, độ lấm tấm, vệt nhạt, glitch, màu giấy, viền giấy.
+
 Chung: lật gương, chụp ảnh PNG, bộ đếm FPS.
-Phím tắt: `1` `2` `3` đổi filter, `S` chụp ảnh, `H` ẩn/hiện menu.
+Phím tắt: `1`–`5` đổi filter, `S` chụp ảnh, `H` ẩn/hiện menu.
 
 ## Cách chạy
 
@@ -35,6 +38,8 @@ js/app.js              # webcam, UI, vòng lặp render, chụp ảnh
 js/filters/ascii.js
 js/filters/blob.js
 js/filters/depth.js
+js/filters/pixelsort.js
+js/filters/receipt.js
 ```
 
 Mỗi filter là một object `{ id, label, controls, render(env) }` đăng ký vào `window.Filters`. Muốn thêm filter mới: tạo file trong `js/filters/`, thêm `<script>` trong `index.html` và thêm id vào mảng `ORDER` trong `app.js`.
