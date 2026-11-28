@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Webcam FX · ASCII / Blob / Depth</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside id="sidebar">
+    <header>
+      <h1>WEBCAM<span>FX</span></h1>
+      <div id="fps">-- fps</div>
+    </header>
+
+    <section>
+      <div class="label">Filter</div>
+      <div id="filter-tabs" class="tabs"></div>
+    </section>
+
+    <section>
+      <div class="label">Tinh chỉnh</div>
+      <div id="controls"></div>
+    </section>
+
+    <section class="bottom">
+      <label class="row check"><input type="checkbox" id="mirror" checked /> Lật gương (mirror)</label>
+      <button id="snapshot">Chụp ảnh PNG</button>
+      <div class="hint">Phím tắt: <b>1</b> <b>2</b> <b>3</b> đổi filter · <b>S</b> chụp · <b>H</b> ẩn menu</div>
+    </section>
+  </aside>
+
+  <main id="stage">
+    <canvas id="out"></canvas>
+    <div id="message">Đang mở webcam… hãy bấm <b>Allow / Cho phép</b> khi trình duyệt hỏi.</div>
+  </main>
+
+  <video id="video" playsinline muted autoplay></video>
+
+  <script src="js/filters/ascii.js"></script>
+  <script src="js/filters/blob.js"></script>
+  <script src="js/filters/depth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

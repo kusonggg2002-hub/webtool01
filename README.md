@@ -1,0 +1,40 @@
+# Webcam FX (MVP)
+
+Web tool dùng webcam realtime, chạy 100% trên trình duyệt (không cần server xử lý), với 3 filter:
+
+1. **ASCII**: biến video thành ký tự. Chỉnh: kích thước ô, bộ ký tự, màu, tương phản, độ sáng, đảo sáng/tối.
+2. **Blob Tracking**: phát hiện vùng chuyển động (hoặc vùng sáng/tối), vẽ khung cyan kèm toạ độ `x,y` và đường nối giữa các blob kiểu HUD. Chỉnh: nguồn phát hiện, ngưỡng, số blob, kích thước tối thiểu, độ lớn khung, làm mượt, nền, bật/tắt khung vuông, đường nối, nhãn.
+3. **Depth Gradient Motion**: depth giả lập từ độ sáng, tô gradient màu, chuyển động để lại vệt. Chỉnh: bảng màu, độ dài vệt, độ nhạy, độ mềm, số lớp, màu vệt, đảo depth.
+
+Chung: lật gương, chụp ảnh PNG, bộ đếm FPS.
+Phím tắt: `1` `2` `3` đổi filter, `S` chụp ảnh, `H` ẩn/hiện menu.
+
+## Cách chạy
+
+Webcam chỉ mở được trên `localhost` hoặc `https`, nên cách chắc chắn nhất là chạy một server tĩnh nhỏ.
+
+**Cách 1 (Python, có sẵn trên đa số Mac):**
+
+```bash
+cd ~/Library/Mobile\ Documents/com~apple~CloudDocs/ascii\ tool\ web
+python3 -m http.server 8000
+```
+
+Rồi mở **http://localhost:8000** bằng Chrome, bấm *Cho phép* khi được hỏi quyền camera.
+
+**Cách 2 (Node):** `npx serve .` trong thư mục này, rồi mở địa chỉ nó in ra.
+
+**Cách 3 (nhanh nhất, chỉ Chrome):** kéo thả `index.html` vào Chrome. Safari sẽ không cho mở webcam theo cách này.
+
+## Cấu trúc
+
+```
+index.html
+style.css
+js/app.js              # webcam, UI, vòng lặp render, chụp ảnh
+js/filters/ascii.js
+js/filters/blob.js
+js/filters/depth.js
+```
+
+Mỗi filter là một object `{ id, label, controls, render(env) }` đăng ký vào `window.Filters`. Muốn thêm filter mới: tạo file trong `js/filters/`, thêm `<script>` trong `index.html` và thêm id vào mảng `ORDER` trong `app.js`.
