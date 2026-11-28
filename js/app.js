@@ -10,7 +10,7 @@
  */
 (function () {
   const FILTERS = window.Filters;
-  const ALL = ['ascii', 'blob', 'depth', 'pixelsort', 'receipt'];
+  const ALL = ['ascii', 'blob', 'depth', 'pixelsort', 'receipt', 'text'];
 
   const video = document.getElementById('video');
   const out = document.getElementById('out');
@@ -153,6 +153,18 @@
         }
         sel.onchange = () => { p[c.key] = sel.value; };
         wrap.appendChild(sel);
+      } else if (c.type === 'text') {
+        wrap.innerHTML = `<div class="top"><span>${c.label}</span></div>`;
+        const ta = document.createElement('textarea');
+        ta.rows = 3; ta.value = p[c.key];
+        ta.oninput = () => { p[c.key] = ta.value; };
+        wrap.appendChild(ta);
+      } else if (c.type === 'color') {
+        wrap.innerHTML = `<label class="row color"><span>${c.label}</span></label>`;
+        const ci = document.createElement('input');
+        ci.type = 'color'; ci.value = p[c.key];
+        ci.oninput = () => { p[c.key] = ci.value; };
+        wrap.querySelector('label').appendChild(ci);
       } else if (c.type === 'checkbox') {
         wrap.innerHTML = `<label class="row check"><input type="checkbox" ${p[c.key] ? 'checked' : ''}/> ${c.label}</label>`;
         const cb = wrap.querySelector('input');
@@ -169,7 +181,7 @@
 
   window.addEventListener('keydown', (e) => {
     const t = e.target;
-    if ((t.tagName === 'INPUT' && t.type !== 'range' && t.type !== 'checkbox') || t.tagName === 'SELECT') return;
+    if ((t.tagName === 'INPUT' && t.type !== 'range' && t.type !== 'checkbox') || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA') return;
     const n = parseInt(e.key, 10);
     if (n >= 1 && n <= ALL.length) {
       // Phím số: thêm lớp đó nếu chưa có, bật/tắt nếu đã có.

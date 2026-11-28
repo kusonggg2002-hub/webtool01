@@ -167,3 +167,17 @@ section.bottom { margin-top: auto; border-bottom: 0; border-top: 1px solid var(-
   cursor: pointer;
 }
 #add-layer:disabled { opacity: 0.4; cursor: default; }
+
+/* ---------- Text controls ---------- */
+.ctrl textarea {
+  width: 100%;
+  padding: 6px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+  resize: vertical;
+}
+.row.color { display: flex; justify-content: space-between; align-items: center; }
+.row.color input { width: 44px; height: 26px; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: none; cursor: pointer; }
