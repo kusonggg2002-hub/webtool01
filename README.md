@@ -9,8 +9,13 @@ Web tool dùng webcam realtime, chạy 100% trên trình duyệt (không cần s
 4. **Pixel Sort**: sắp xếp lại các đoạn pixel có độ sáng nằm giữa ngưỡng thấp/cao, tạo vệt glitch. Chỉnh: hướng (0/90/180/270°), sắp theo (độ sáng/hue/bão hoà), ngưỡng thấp, ngưỡng cao, độ dài vệt, độ phân giải, xem mask.
 5. **Receipt Scans**: giả lập bản in nhiệt/photocopy đen trắng lấm tấm trên giấy, có vệt mực nhạt và glitch dòng quét. Chỉnh: kích thước hạt, ngưỡng mực, tương phản, độ lấm tấm, vệt nhạt, glitch, màu giấy, viền giấy.
 
+## Chồng nhiều effect (lớp)
+
+Ở mục **Lớp effect** bên trái, bấm *+ Thêm effect…* để thêm lớp. Các lớp chạy từ trên xuống: lớp sau xử lý ảnh mà lớp trước tạo ra (ví dụ ASCII rồi Blob Tracking vẽ khung lên ảnh ASCII).
+Mỗi lớp có: ● bật/tắt, ↑ ↓ đổi thứ tự, × xoá, và **Độ mạnh lớp** để trộn với ảnh bên dưới. Bấm vào tên lớp để hiện tinh chỉnh của lớp đó.
+
 Chung: lật gương, chụp ảnh PNG, bộ đếm FPS.
-Phím tắt: `1`–`5` đổi filter, `S` chụp ảnh, `H` ẩn/hiện menu.
+Phím tắt: `1`–`5` thêm / bật / tắt lớp tương ứng, `S` chụp ảnh, `H` ẩn/hiện menu.
 
 ## Cách chạy
 

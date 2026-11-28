@@ -122,3 +122,48 @@ section.bottom { margin-top: auto; border-bottom: 0; border-top: 1px solid var(-
 #message.hidden { display: none; }
 
 #video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* ---------- Lớp effect ---------- */
+.label .sub { text-transform: none; letter-spacing: 0; }
+#layers { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.layer {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 6px 6px 4px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.layer:hover { border-color: #3a414b; }
+.layer.active { border-color: var(--accent); background: rgba(0, 229, 255, 0.06); }
+.layer.active .name { color: var(--accent); }
+.layer.off .name { color: var(--muted); text-decoration: line-through; }
+.layer .name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.layer .name small { color: var(--muted); margin-right: 6px; }
+.layer .icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  border-radius: 3px;
+}
+.layer .icon:hover { color: var(--text); background: var(--line); }
+.layer .icon.eye { color: var(--accent); }
+.layer.off .icon.eye { color: var(--muted); }
+.empty { color: var(--muted); font-size: 12px; padding: 4px 0 8px; }
+#add-layer {
+  width: 100%;
+  padding: 7px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px dashed #3a414b;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+#add-layer:disabled { opacity: 0.4; cursor: default; }
